@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Masking & Downsizing Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PapaParse for CSV -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- SheetJS for Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Data Masking & Downsizing Tool</h1>
+            <p>Convert your original data file into a smaller size and masked data file while keeping the original structure. <strong>100% client-side: your data never leaves your computer.</strong></p>
+        </header>
+
+        <!-- Step 1: Upload -->
+        <main>
+            <section class="section">
+                <h2>1. Select Data File</h2>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.json">
+            </section>
+
+            <!-- Step 2: Configure & Preview (Visible after upload) -->
+            <div id="workspace" style="display: none;" class="workspace-grid">
+                <div class="workspace-sidebar">
+                    <section class="section">
+                        <h2>2. Configure Rules</h2>
+                        
+                        <div class="form-group">
+                            <label><strong>Row Downsizing:</strong></label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="downsizeType" value="all" checked> Keep All</label>
+                                <label><input type="radio" name="downsizeType" value="limit"> Limit</label>
+                                <label><input type="radio" name="downsizeType" value="sample"> Sample (%)</label>
+                            </div>
+                        </div>
+
+                        <div id="downsizeValueGroup" class="form-group" style="display: none;">
+                            <label id="downsizeLabel" for="downsizeValue">Limit Count:</label>
+                            <input type="number" id="downsizeValue" value="100" min="1" style="width: 80px;">
+                        </div>
+
+                        <h3>Column Masking Strategies</h3>
+                        <div class="actions">
+                            <button type="button" id="btnMaskAll">Mask All</button>
+                            <button type="button" id="btnResetAll">Reset All</button>
+                        </div>
+
+                        <div class="table-scroll-container">
+                            <table class="config-table">
+                                <thead>
+                                    <tr>
+                                        <th>Column Header</th>
+                                        <th>Type</th>
+                                        <th>Strategy</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="columnsConfigBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="workspace-preview-area">
+                    <section class="section">
+                        <h2>3. Preview & Export</h2>
+                        
+                        <div class="export-controls">
+                            <label>
+                                <strong>Format:</strong>
+                                <select id="exportFormat">
+                                    <option value="csv">CSV</option>
+                                    <option value="xlsx">Excel (XLSX)</option>
+                                    <option value="json">JSON</option>
+                                </select>
+                            </label>
+                            <button id="btnDownload" class="btn-download">Apply & Download File</button>
+                        </div>
+
+                        <h3>Data Comparison Preview (Top 5 rows)</h3>
+                        <div class="preview-split">
+                            <div class="preview-half">
+                                <h4>Original Input</h4>
+                                <div class="preview-container" id="originalPreviewContainer">
+                                    <!-- Original preview populated dynamically -->
+                                </div>
+                            </div>
+                            <div class="preview-half">
+                                <h4>Masked Output</h4>
+                                <div class="preview-container" id="maskedPreviewContainer">
+                                    <!-- Masked preview populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

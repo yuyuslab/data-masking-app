@@ -1,0 +1,15 @@
+{
+  "name": "data-masking-app",
+  "version": "1.0.0",
+  "description": "Client-side data masking and downsizing application",
+  "main": "index.html",
+  "license": "Unlicense",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
