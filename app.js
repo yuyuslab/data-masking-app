@@ -206,7 +206,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 options.push(
                     { value: 'mapped_category', text: 'Mapped Category (e.g. Cat_1)' },
                     { value: 'numeric_noise', text: 'Add +/- 10% Noise' },
-                    { value: 'numeric_range', text: 'Random in Column Range' }
+                    { value: 'integer_noise', text: 'Add +/- 10% Noise (Integer)' },
+                    { value: 'numeric_range', text: 'Random in Column Range' },
+                    { value: 'integer_range', text: 'Random Integer in Range' }
                 );
             } else if (type === 'date') {
                 options.push(
@@ -404,6 +406,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         const noise = (Math.random() * 0.2) - 0.1;
                         newRow[header] = parseFloat((num * (1 + noise)).toFixed(2));
                     }
+                } else if (strategy === 'integer_noise') {
+                    const num = Number(val);
+                    if (isNaN(num)) {
+                        newRow[header] = val;
+                    } else {
+                        const noise = (Math.random() * 0.2) - 0.1;
+                        newRow[header] = Math.round(num * (1 + noise));
+                    }
                 } else if (strategy === 'numeric_range') {
                     const stats = colStats[header];
                     if (stats.minNum === Infinity || stats.maxNum === -Infinity) {
@@ -411,6 +421,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     } else {
                         const rand = stats.minNum + Math.random() * (stats.maxNum - stats.minNum);
                         newRow[header] = parseFloat(rand.toFixed(2));
+                    }
+                } else if (strategy === 'integer_range') {
+                    const stats = colStats[header];
+                    if (stats.minNum === Infinity || stats.maxNum === -Infinity) {
+                        newRow[header] = Math.floor(Math.random() * 100);
+                    } else {
+                        const min = Math.ceil(stats.minNum);
+                        const max = Math.floor(stats.maxNum);
+                        newRow[header] = Math.floor(min + Math.random() * (max - min + 1));
                     }
                 } else if (strategy === 'date_shift') {
                     const parsed = Date.parse(val);

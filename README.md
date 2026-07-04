@@ -17,7 +17,8 @@ AIモデルや外部のデータ分析ツールに元の実データを学習さ
 ### 3. 多彩なマスキング戦略 (Smart Masking Strategies)
 * **カテゴリへのマッピング (Mapped Category)**: 例: すべての「りんご」を `Cat_1` に、「ばなな」を `Cat_2` に一貫して置き換えます。AIは元の値を知ることなく、データ内の同一性や分布傾向を分析できます。
 * **一貫した日付シフト (Consistent Date Shift)**: 列内のすべての日付を指定した一定のランダム日数分だけ前後にずらします。時系列の前後関係や間隔を保ったまま、実際の日付を隠すことができます。
-* **数値へのノイズ付加 (Numeric Noise)**: 数値に +/- 10% などの小さなノイズをランダムに追加します。大まかな数値規模を維持しつつ正確な値を隠せます。
+* **数値・整数へのノイズ付加 (Numeric / Integer Noise)**: 数値に +/- 10% などの小さなノイズをランダムに追加します。大まかな数値規模を維持しつつ正確な値を隠せます。少数を生成せずに整数のみでノイズを付加することも可能です。
+* **数値・整数の範囲ランダム化 (Numeric / Integer Range)**: 列内の最小値と最大値の範囲内で、ランダムな数値または整数を生成します（IDや年齢、カウントデータなどの整数構造の維持に有効）。
 * **SHA-256 ハッシュ化 (Secure Hash)**: 値をハッシュ値に変換します。
 * **ダミーメール・電話番号生成 (Mock Emails/Phones)**: `user_1@masked.com` や `555-0001` といった一貫したダミー形式に置き換えます。
 * **オリジナル維持 (Keep Original)**: 変更せずにそのまま残します。
@@ -66,7 +67,8 @@ The column headers, inferred data types, and logical relationships are preserved
 ### 3. Diverse Masking Strategies
 * **Mapped Category/Text**: Maps original text to consistent values (e.g., all occurrences of `"Apple"` become `"Cat_1"`, `"Banana"` becomes `"Cat_2"`). This preserves the distribution patterns for AI to analyze.
 * **Consistent Date Shift**: Shifts dates in a column by a consistent offset of days. This hides the actual calendar dates while preserving chronological order and intervals.
-* **Numeric Noise**: Adds a small random noise (+/- 10%) to numerical fields, obscuring actual metrics while maintaining numerical scale.
+* **Numeric / Integer Noise**: Adds a small random noise (+/- 10%) to numerical fields, obscuring actual metrics while maintaining numerical scale. Integer values can be kept as integers without creating decimals.
+* **Numeric / Integer Range**: Generates random numbers or integers within the original column's minimum and maximum range (great for ID, age, and count columns).
 * **Secure Hash (SHA-256)**: Converts text into secure hashes.
 * **Mock Emails/Phones**: Consistently replaces email/phone values with mock entries like `user_1@masked.com` or `555-0001`.
 * **Keep Original**: Retains values as-is.
